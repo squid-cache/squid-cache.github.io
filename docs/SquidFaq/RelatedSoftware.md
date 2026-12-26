@@ -5,12 +5,12 @@ FaqSection: misc
 
 ## Clients
 
-- [Wget](ftp://gnjilux.cc.fer.hr/pub/unix/util/wget/) is a
+- [Wget](https://www.gnu.org/software/wget/) is a
 command-line Web client. It supports HTTP and FTP URLs, recursive
 retrievals, and HTTP proxies.
 - If you want to test your Squid cache in batch (from a cron command,
 for instance), you can use the
-[echoping](ftp://ftp.internatif.org/pub/unix/echoping/) program,
+[echoping](https://framagit.org/bortzmeyer/echoping) program,
 which will tell you (in plain text or via an exit code) if the cache
 is up or not, and will indicate the response times.
 - The **squidclient** is bundled with squid. It is very basic, but
@@ -18,21 +18,21 @@ especially suited to working with Squid.
 
 ## Stress-testing tools
 
-- [curl-loader](http://sourceforge.net/projects/curl-loader) is a
+- [curl-loader](https://sourceforge.net/projects/curl-loader) is a
 stress-testing tool for performance analysis
-- [ApacheBenc](http://httpd.apache.org/docs/2.0/programs/ab.html) (aka
+- [ApacheBenc](https://httpd.apache.org/docs/2.0/programs/ab.html) (aka
 *ab*) is a very basic stress-testing software
 
 ## Load Balancers
 
-- [Pen](http://siag.nu/pen/) is a simple load-balancer with session
+- [Pen](https://siag.nu/pen/) is a simple load-balancer with session
 affinity for TCP-based protocols.
-- [Linux Virtual Server](http://www.linuxvirtualserver.org/) is a
+- [Linux Virtual Server](https://www.linuxvirtualserver.org/) is a
 kernel-based layer 3-7 load balancer for Linux
 
 ## HA Clusters
 
-- [Keepalived](http://www.keepalived.org/) is a software suite that
+- [Keepalived](https://www.keepalived.org/) is a software suite that
   implements HA (via VRRP) and status monitoring with failover
   capabilities. It's focused on Linux, support for other OSes is
   unclear.
@@ -42,23 +42,23 @@ kernel-based layer 3-7 load balancer for Linux
 
 ### Availability monitoring
 
-- [Nagios](http://www.nagios.org/) is a very popular open-source
+- [Nagios](https://www.nagios.org/) is a very popular open-source
   enterprise monitoring platform.
 
 ### Performance monitoring
 
 - [Munin](https://munin-monitoring.org/) is a very flexible
   platform for collecting long-term performance data
-- [Cacti](http://www.cacti.net/) is especially suited for collecting
+- [Cacti](https://www.cacti.net/) is especially suited for collecting
   SNMP-based data
-- [RRDtool](http://oss.oetiker.ch/rrdtool) is the grandparent of F/OSS
+- [RRDtool](https://oss.oetiker.ch/rrdtool) is the grandparent of F/OSS
   performance monitoring solutions
-- [SqStat](http://samm.kiev.ua/sqstat/) is an alternate frontend using
+- [SqStat](https://github.com/lorf/sqstat) is an alternate frontend using
   the cache manager interface to collect and display real-time data.
 
 ## Logfile Analysis
 
-- [Squeezer](http://sourceforge.net/projects/squidoptimizer/) is a
+- [Squeezer](https://sourceforge.net/projects/squidoptimizer/) is a
   logfile analysis software aimed at measuring Squid's performance
 - [SquidStats](https://github.com/kaelthasmanu/SquidStats) is a tool for
   parsing and analyzing Squid logs, providing a user-friendly dashboard to
@@ -66,10 +66,10 @@ kernel-based layer 3-7 load balancer for Linux
 
 ## Squid add-ons
 
-- [Squirm](http://squirm.foote.com.au/) is a configurable, efficient
+- [Squirm](https://github.com/kzalewski/squirm) is a configurable, efficient
   redirector for Squid by Chris Foote `<chris AT senet DOT com DOT
 
-- [jesred](http://www.linofee.org/~jel/webtools/jesred/) by
+- [jesred](https://github.com/sawcache/jesred) by
   Jens Elkner `<elkner AT wotan DOT cs DOT Uni-Magdeburg DOT de>`.
 
 - [SquidGuard](https://en.wikipedia.org/wiki/SquidGuard) is a free (GPL), flexible
@@ -91,6 +91,5 @@ kernel-based layer 3-7 load balancer for Linux
 
 ## Cacheability Validators
 
-The [Cacheability Engine](http://www.mnot.net/cacheability/) is a python
-script that validates an URL, analyzing the clues a web server gives to
-understand how cacheable is the served content.
+[REDbot](https://redbot.org/) is a Python-based tool that checks HTTP
+resources for protocol correctness and cacheability.
