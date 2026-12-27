@@ -8,26 +8,47 @@ authenticate users
 
 ## The password file
 
+The file is managed with `htpasswd`, which comes with Apache httpd. The
+package is called `apache2-utils` on Debian, Ubuntu and Alpine, and
+`httpd-tools` on Fedora and RHEL.
+
 To create a new password file:
 ```
-htpasswd -c -nbm /etqc/squid/passwords username password
+htpasswd -c /etc/squid/passwords username
+```
+> :warning: `-c` replaces a file that already exists. Use it only for the
+    first user.
+
+To add a user, or to change a password:
+```
+htpasswd /etc/squid/passwords username
 ```
 
-To add users:
+To delete a user:
 ```
-htpasswd -nbm /etc/squid/passwords username password
+htpasswd -D /etc/squid/passwords username
 ```
 
-To delete users:
-```
-htpasswd -D -nbm /etc/squid/passwords username password
-```
-> :information_source: The `-m` option specifies MD5 encryption which is the default for
-    htpasswd
+The first two commands ask for the password. In a script, `htpasswd -i`
+reads it from standard input.
 
-Squid helpers support DES, MD5 and SHA encryption of the passwords file.
-Bcrypt requires additional support in the crypto libraries Squid is
-built with so may or may not work.
+On a machine without `htpasswd`, this
+[htpasswd generator](https://arabyhost.com/en/tools/htpasswd-generator/)
+works out the same line in the browser. Choose bcrypt or apr1 there, and
+add the line to the file.
+
+The `basic_ncsa_auth` helper accepts these kinds of lines:
+
+| `htpasswd` option | Stored as | Accepted by Squid |
+| --- | --- | --- |
+| `-m`, the default | MD5 (`$apr1$`) | yes |
+| `-B` | bcrypt (`$2y$`) | if the crypt library of the system supports it |
+| `-2`, `-5` | SHA-256 (`$5$`), SHA-512 (`$6$`) | if the crypt library of the system supports it |
+| `-d` | DES | yes, for passwords of up to 8 characters |
+| `-s` | SHA-1 (`{SHA}`) | no |
+
+bcrypt works with the Squid packages of Debian 12 and 13, Ubuntu 24.04,
+Fedora 45 and Alpine 3.23.
 
 ## Squid Configuration File
 
